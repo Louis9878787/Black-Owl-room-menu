@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="id" class="nojs">
+<head>
+<meta charset="utf-8">
+<title>Black Owl Surabaya – Menu & Kalkulator</title>
+<meta name="claude:search" content="Menu interaktif Black Owl Surabaya (area room). Pilih makanan, minuman, wine, spirits, shisha dan lainnya lalu lihat subtotal, PPN 21% dan total yang harus dibayar. Tampilan gelap bernuansa emas seperti menu restoran atau bar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0e0e10;--card:#1a1a1e;--tx:#f2eee6;--mut:#9b958a;--ac:#d4af37;--ln:#2c2c32;--ok:#1f3d2a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f3ec;--card:#fff;--tx:#1b1a17;--mut:#6f695c;--ac:#8a6d12;--ln:#e0dacb;--ok:#e8f1e6}}
+:root[data-theme="dark"]{--bg:#0e0e10;--card:#1a1a1e;--tx:#f2eee6;--mut:#9b958a;--ac:#d4af37;--ln:#2c2c32;--ok:#1f3d2a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:110px}
+header{padding:18px 16px 8px;max-width:760px;margin:auto}
+h1{margin:0;font:600 22px Georgia,serif;letter-spacing:.08em;color:var(--ac)}
+.sub{color:var(--mut);font-size:13px;margin-top:2px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:8px 16px;max-width:760px;margin:auto}
+input[type=search]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:15px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:4px}
+.tabs button{flex:none;padding:7px 12px;border-radius:99px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:13px;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#111;border-color:var(--ac);font-weight:600}
+main{max-width:760px;margin:auto;padding:0 16px}
+h2{font:600 13px system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin:20px 0 6px;border-bottom:1px solid var(--ln);padding-bottom:4px}
+.it{display:flex;align-items:center;gap:10px;padding:9px 10px;margin:4px 0;background:var(--card);border:1px solid var(--ln);border-radius:10px}
+.it.sel{background:var(--ok);border-color:var(--ac)}
+.it.x{opacity:.45}
+.nm{flex:1;min-width:0}.nm b{font-weight:500}.pr{color:var(--mut);font-size:13px}
+.q{display:flex;align-items:center;gap:8px}
+.q button{width:30px;height:30px;border-radius:50%;border:1px solid var(--ac);background:none;color:var(--ac);font-size:18px;line-height:1;cursor:pointer}
+.q button:disabled{opacity:.3;cursor:not-allowed}
+.q span{min-width:18px;text-align:center;font-weight:600}
+.empty{color:var(--mut);text-align:center;padding:30px 0}
+#cart{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--ac);z-index:10;padding-bottom:env(safe-area-inset-bottom,0px)}
+.ci{max-width:760px;margin:auto;padding:10px 16px}
+.row{display:flex;justify-content:space-between;gap:10px}
+.tot{font-weight:700;font-size:18px;color:var(--ac)}
+#det{display:none;max-height:45vh;overflow-y:auto;margin-bottom:8px;border-bottom:1px solid var(--ln);padding-bottom:6px}
+#det.open{display:block}
+#det .row{font-size:13px;padding:2px 0}
+.sm{font-size:13px;color:var(--mut)}
+.act{display:flex;gap:8px;margin-top:6px}
+.act button{flex:1;padding:8px;border-radius:8px;border:1px solid var(--ln);background:none;color:var(--tx);cursor:pointer;font-size:13px}
+.act button.p{background:var(--ac);color:#111;border-color:var(--ac);font-weight:600}
+#all{display:none;max-width:760px;margin:auto;padding:0 16px}
+.nojs #all{display:block}.nojs #list,.nojs .bar,.nojs #cart{display:none}
+.pc{font:600 18px Georgia,serif;color:var(--ac);margin:24px 0 0}
+.pi{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dotted var(--ln);font-size:14px}
+@media print{html,body{background:#fff!important;color:#000!important}#all{display:block}#list,.bar,#cart{display:none}body{padding-bottom:0}.pc,h2,h1{color:#7a5c00!important}.pc{break-before:page}.pi{border-color:#ccc!important;break-inside:avoid}.sub,.sm{color:#555!important}}
+</style>
+</head>
+<body>
+<header><h1>BLACK OWL · SURABAYA</h1><div class="sub">Area room · harga di menu belum termasuk PPN 21%, dihitung otomatis di bawah</div></header>
+<div class="bar"><input type="search" id="s" placeholder="Cari menu…"><div class="tabs" id="tabs"></div></div>
+<main id="list"></main>
+<section id="all"><p class="sm">Harga belum termasuk PPN 21%.</p><h3 class="pc">Dining</h3><h2>Special Offers</h2><div class="pi"><span>Bundling Chicken Wings Series</span><span>Rp 425.000</span></div><div class="pi"><span>Cempedak Series</span><span>Rp 295.000</span></div><h2>Choco Mint Christmas Dessert</h2><div class="pi"><span>London Mint Affair</span><span>Rp 85.000</span></div><div class="pi"><span>Reindeer's Mint Rocher</span><span>Rp 95.000</span></div><div class="pi"><span>Chocomint Mochi Noir</span><span>Rp 105.000</span></div><div class="pi"><span>Guanaja Mint Skillet</span><span>Rp 95.000</span></div><div class="pi"><span>Ginger Cookie</span><span>Rp 25.000</span></div><div class="pi"><span>Crack Choco Mint</span><span>Rp 50.000</span></div><h2>First Things First</h2><div class="pi"><span>Grilled Asparagus 🌶</span><span>Rp 145.000</span></div><div class="pi"><span>Thai Chilli Oyster 🌶</span><span>Rp 125.000</span></div><div class="pi"><span>Truffle Croquetas</span><span>Rp 85.000</span></div><div class="pi"><span>Roaliflower</span><span>Rp 80.000</span></div><div class="pi"><span>Beef Cracklin' Bomb</span><span>Rp 90.000</span></div><div class="pi"><span>Strip(loin) Feast</span><span>Rp 185.000</span></div><div class="pi"><span>Oyster Granita</span><span>Rp 125.000</span></div><div class="pi"><span>Lobster on Toast 🌶</span><span>Rp 210.000</span></div><div class="pi"><span>Escargot, Parmigiano Aglio</span><span>Rp 105.000</span></div><div class="pi"><span>Avocean Salmon Tacos 🌶</span><span>Rp 115.000</span></div><div class="pi"><span>Pull Beef Tacos (sold out)</span><span>Rp 85.000</span></div><h2>Warm &amp; Leafy</h2><div class="pi"><span>Caesar Show</span><span>Rp 130.000</span></div><div class="pi"><span>Zuppa Clam Chowder</span><span>Rp 125.000</span></div><div class="pi"><span>7 Shades of Kale</span><span>Rp 90.000</span></div><div class="pi"><span>Diced Watermelon &amp; Friends</span><span>Rp 115.000</span></div><div class="pi"><span>Penicillin Soup</span><span>Rp 75.000</span></div><div class="pi"><span>Truffle Mushroom Soup</span><span>Rp 85.000</span></div><h2>Rice Me Up</h2><div class="pi"><span>African Chicken</span><span>Rp 135.000</span></div><div class="pi"><span>Grilled Oxtail</span><span>Rp 245.000</span></div><div class="pi"><span>Jimbaran Smokey Prawn 🌶</span><span>Rp 165.000</span></div><div class="pi"><span>Nusantara Crispy Duck</span><span>Rp 175.000</span></div><div class="pi"><span>Krabby Yakimeshi</span><span>Rp 120.000</span></div><div class="pi"><span>Barramundi Sauce Nyonya</span><span>Rp 155.000</span></div><div class="pi"><span>Wagyu Galbi Cabe Ijo Fried Rice (sold out)</span><span>Rp 285.000</span></div><div class="pi"><span>Black Squid Ink Rice</span><span>Rp 115.000</span></div><div class="pi"><span>Ossobuco Nasi Lemak</span><span>Rp 235.000</span></div><div class="pi"><span>Bone Marrow Wagyu Soto (sold out)</span><span>Rp 245.000</span></div><div class="pi"><span>48H Slow Cooked Beef Cheeks</span><span>Rp 220.000</span></div><div class="pi"><span>Beef Karubi with Honey (sold out)</span><span>Rp 235.000</span></div><div class="pi"><span>Duck Confit Aromatic Fried Rice</span><span>Rp 220.000</span></div><div class="pi"><span>Rice Wagyu MB 9+ Steak &amp; Egg</span><span>Rp 180.000</span></div><div class="pi"><span>Lobster Baked Rice</span><span>Rp 195.000</span></div><div class="pi"><span>Beef Shank Penyet 🌶</span><span>Rp 175.000</span></div><div class="pi"><span>Kungpao Chicken 🌶</span><span>Rp 115.000</span></div><div class="pi"><span>Chicken Steak Ketumbar 🌶 (sold out)</span><span>Rp 115.000</span></div><div class="pi"><span>Chiffon Egg Rice with Beef</span><span>Rp 135.000</span></div><div class="pi"><span>Orange Prawn with Rice</span><span>Rp 135.000</span></div><h2>Slurp &amp; Twirl</h2><div class="pi"><span>Tiger Prawn Laksa 🌶</span><span>Rp 185.000</span></div><div class="pi"><span>Topsirloin 9+ Char Kway Teow</span><span>Rp 180.000</span></div><div class="pi"><span>Short Ribs Risotto alla Milanese</span><span>Rp 265.000</span></div><div class="pi"><span>Wagyu MB 9+ Bolar Blade Pappardelle</span><span>Rp 190.000</span></div><div class="pi"><span>King Prawn and Olio 🌶</span><span>Rp 175.000</span></div><div class="pi"><span>When Pesto Meet Katsu</span><span>Rp 115.000</span></div><div class="pi"><span>Scallop Mac N Cheese</span><span>Rp 205.000</span></div><div class="pi"><span>Gyukatsu Rigatoni</span><span>Rp 265.000</span></div><div class="pi"><span>Chicken Balotine Dry Ramen 🌶</span><span>Rp 115.000</span></div><div class="pi"><span>King Prawn Creamy Marinara 🌶</span><span>Rp 225.000</span></div><div class="pi"><span>Scallop Garlic Pasta</span><span>Rp 195.000</span></div><div class="pi"><span>Seafood Tomyum Mama 🌶</span><span>Rp 115.000</span></div><div class="pi"><span>Quattro Fungi Pasta 🌶</span><span>Rp 115.000</span></div><h2>Just The Main</h2><div class="pi"><span>Roasted Chicken Maryland</span><span>Rp 155.000</span></div><div class="pi"><span>BFC</span><span>Rp 220.000</span></div><div class="pi"><span>Crispy Skin Salmon</span><span>Rp 195.000</span></div><div class="pi"><span>Wagyu Patties Beef Burger 🌶</span><span>Rp 185.000</span></div><div class="pi"><span>Beef Backribs BBQ (Full) 🌶</span><span>Rp 485.000</span></div><div class="pi"><span>Surf 'N Turf</span><span>Rp 815.000</span></div><div class="pi"><span>Seafood Feast</span><span>Rp 1.500.000</span></div><div class="pi"><span>Fillet O Fish</span><span>Rp 115.000</span></div><h2>So We 'Meat' Again</h2><div class="pi"><span>Flaming Tomahawk (/100g)</span><span>Rp 335.000</span></div><div class="pi"><span>Black Angus Ribeye</span><span>Rp 535.000</span></div><div class="pi"><span>Black Angus Tenderloin</span><span>Rp 455.000</span></div><div class="pi"><span>Aus Wagyu MB 6-7 Striploin</span><span>Rp 795.000</span></div><div class="pi"><span>Aus Wagyu MB 6-7 Ribeye</span><span>Rp 795.000</span></div><div class="pi"><span>Porterhouse Wagyu MB 6-7</span><span>Rp 1.955.000</span></div><div class="pi"><span>Tomahawk Wagyu MB 8-9 (/100g)</span><span>Rp 315.000</span></div><h2>Side Dish</h2><div class="pi"><span>Chili Corn</span><span>Rp 35.000</span></div><div class="pi"><span>Garden Salad</span><span>Rp 45.000</span></div><div class="pi"><span>Onion Ring</span><span>Rp 75.000</span></div><div class="pi"><span>Not Your Basic French (Fries)</span><span>Rp 65.000</span></div><div class="pi"><span>Mashed Potato</span><span>Rp 55.000</span></div><div class="pi"><span>Ubi &amp; Ube</span><span>Rp 65.000</span></div><div class="pi"><span>Creamy Spinach</span><span>Rp 65.000</span></div><div class="pi"><span>Sautéed Mushroom</span><span>Rp 65.000</span></div><div class="pi"><span>Midnight Garlic Bread</span><span>Rp 65.000</span></div><h2>Add Ons &amp; Sauce</h2><div class="pi"><span>Foie Gras</span><span>Rp 275.000</span></div><div class="pi"><span>Lobster</span><span>Rp 275.000</span></div><div class="pi"><span>Sauce Chimichurri</span><span>Rp 30.000</span></div><div class="pi"><span>Sauce Creamy Mushroom</span><span>Rp 30.000</span></div><div class="pi"><span>Sauce Beef au Jus</span><span>Rp 30.000</span></div><div class="pi"><span>Sauce Green Peppercorn</span><span>Rp 30.000</span></div><h2>Vegetarian</h2><div class="pi"><span>Grilled Eggplant with Furikake Rice</span><span>Rp 75.000</span></div><div class="pi"><span>Mushroom Burger</span><span>Rp 115.000</span></div><div class="pi"><span>Mushroom Fussili</span><span>Rp 95.000</span></div><h2>Happily Ever After (Dessert)</h2><div class="pi"><span>Choco Mousse Dubai Chewy Kunafa</span><span>Rp 135.000</span></div><div class="pi"><span>Cempedak Tartine</span><span>Rp 75.000</span></div><div class="pi"><span>Pistachio Affogato</span><span>Rp 75.000</span></div><div class="pi"><span>Strawberry Brûlée Bread Pudding</span><span>Rp 105.000</span></div><div class="pi"><span>Chocolate Profiteroles Au Craquelin</span><span>Rp 110.000</span></div><div class="pi"><span>Tiramisù al Pistacchio</span><span>Rp 135.000</span></div><div class="pi"><span>Putu Ayu Lava Cake</span><span>Rp 75.000</span></div><div class="pi"><span>Hidden Paradise</span><span>Rp 95.000</span></div><div class="pi"><span>Lost Forest</span><span>Rp 130.000</span></div><div class="pi"><span>Fruit Platter</span><span>Rp 200.000</span></div><h2>Pair For Your Drink</h2><div class="pi"><span>Siam Crispy Beef Bites</span><span>Rp 65.000</span></div><div class="pi"><span>Chicken Wings Series 🌶</span><span>Rp 235.000</span></div><div class="pi"><span>Nachos Platter</span><span>Rp 175.000</span></div><div class="pi"><span>Hunger Platter 🌶</span><span>Rp 335.000</span></div><div class="pi"><span>Big Platter 🌶</span><span>Rp 265.000</span></div><div class="pi"><span>Gyoza</span><span>Rp 85.000</span></div><div class="pi"><span>Tori Kawa Shioyaki 🌶</span><span>Rp 75.000</span></div><div class="pi"><span>Salt &amp; Spicy Edamame 🌶</span><span>Rp 55.000</span></div><div class="pi"><span>S&amp;P Tofu 🌶</span><span>Rp 55.000</span></div><div class="pi"><span>Sinfully Spiced Skins 🌶</span><span>Rp 65.000</span></div><div class="pi"><span>Cartilage With Garlic Aioli</span><span>Rp 55.000</span></div><div class="pi"><span>Flying Without Wings</span><span>Rp 85.000</span></div><div class="pi"><span>Hot Chicken Nashville</span><span>Rp 85.000</span></div><div class="pi"><span>Ebi Karaage</span><span>Rp 80.000</span></div><div class="pi"><span>Calamari Crunch 🌶</span><span>Rp 85.000</span></div><div class="pi"><span>Mushroom Fritters</span><span>Rp 85.000</span></div><div class="pi"><span>Better Than Irvin's Fish Skin</span><span>Rp 95.000</span></div><div class="pi"><span>Chicken Mala 🌶</span><span>Rp 85.000</span></div><div class="pi"><span>Ehire</span><span>Rp 85.000</span></div><div class="pi"><span>Cashew Nut</span><span>Rp 75.000</span></div><div class="pi"><span>Garlic Peanut</span><span>Rp 55.000</span></div><div class="pi"><span>Truffle Chips &amp; Sausages</span><span>Rp 105.000</span></div><div class="pi"><span>Spam Chips 🌶</span><span>Rp 85.000</span></div><div class="pi"><span>Truffle Crispy Enoki</span><span>Rp 55.000</span></div><div class="pi"><span>Edamamme Crunch</span><span>Rp 50.000</span></div><h3 class="pc">Beverages</h3><h2>Christmas Wonderland</h2><div class="pi"><span>Ruby Noel</span><span>Rp 55.000</span></div><div class="pi"><span>Santa Berry Fizz</span><span>Rp 55.000</span></div><div class="pi"><span>Crack Choco Mint</span><span>Rp 50.000</span></div><div class="pi"><span>Mr Peanutbread</span><span>Rp 150.000</span></div><h2>Matcha Series</h2><div class="pi"><span>Iced Matcha</span><span>Rp 65.000</span></div><div class="pi"><span>Matcha Latte</span><span>Rp 65.000</span></div><div class="pi"><span>Matcha Strawberry</span><span>Rp 70.000</span></div><div class="pi"><span>Ice Coffee Matcha</span><span>Rp 70.000</span></div><h2>Honey Lemon Series</h2><div class="pi"><span>Pandan Crush</span><span>Rp 50.000</span></div><div class="pi"><span>Ice Honey Lemon</span><span>Rp 50.000</span></div><div class="pi"><span>Hot Honey Lemon</span><span>Rp 50.000</span></div><h2>Signature Cocktail</h2><div class="pi"><span>J.A.V Colada</span><span>Rp 150.000</span></div><div class="pi"><span>The Lantern</span><span>Rp 150.000</span></div><div class="pi"><span>Pigment Degradation</span><span>Rp 150.000</span></div><div class="pi"><span>Kyoto Blossom</span><span>Rp 150.000</span></div><div class="pi"><span>The Art of Galerie</span><span>Rp 150.000</span></div><div class="pi"><span>Lemonade Cinema</span><span>Rp 150.000</span></div><div class="pi"><span>Chocorocher</span><span>Rp 150.000</span></div><div class="pi"><span>Dance with the Cloud</span><span>Rp 150.000</span></div><div class="pi"><span>Orange Mama</span><span>Rp 180.000</span></div><div class="pi"><span>U're &quot;JUSTMINE&quot;</span><span>Rp 150.000</span></div><div class="pi"><span>Blow Pods</span><span>Rp 130.000</span></div><div class="pi"><span>Berry Berry Good</span><span>Rp 180.000</span></div><div class="pi"><span>Cempedak Au Rum</span><span>Rp 150.000</span></div><div class="pi"><span>Cola Foya</span><span>Rp 150.000</span></div><div class="pi"><span>Laughing Balloon</span><span>Rp 150.000</span></div><h2>Classic Cocktail</h2><div class="pi"><span>Amaretto Sour</span><span>Rp 150.000</span></div><div class="pi"><span>Mai Tai</span><span>Rp 150.000</span></div><div class="pi"><span>Illusion</span><span>Rp 150.000</span></div><div class="pi"><span>Negroni</span><span>Rp 150.000</span></div><div class="pi"><span>Singapore Sling</span><span>Rp 150.000</span></div><div class="pi"><span>Lychee Martini</span><span>Rp 150.000</span></div><div class="pi"><span>Old Fashioned</span><span>Rp 150.000</span></div><div class="pi"><span>Mojito</span><span>Rp 150.000</span></div><div class="pi"><span>Long Island</span><span>Rp 150.000</span></div><div class="pi"><span>Margarita (by Don Julio)</span><span>Rp 170.000</span></div><div class="pi"><span>Espresso Martini</span><span>Rp 130.000</span></div><div class="pi"><span>Caipirovska</span><span>Rp 130.000</span></div><div class="pi"><span>Cosmopolitan</span><span>Rp 150.000</span></div><div class="pi"><span>B 52</span><span>Rp 130.000</span></div><div class="pi"><span>Tequila Sunrise (by Don Julio)</span><span>Rp 170.000</span></div><div class="pi"><span>Whisky Sour</span><span>Rp 130.000</span></div><div class="pi"><span>Piña Colada</span><span>Rp 130.000</span></div><div class="pi"><span>Flaming Waterfall</span><span>Rp 200.000</span></div><h2>Mocktail</h2><div class="pi"><span>Asian Refresher</span><span>Rp 55.000</span></div><div class="pi"><span>Brazillian Lemonade</span><span>Rp 55.000</span></div><div class="pi"><span>Pink Blossom</span><span>Rp 55.000</span></div><div class="pi"><span>Milo Dino</span><span>Rp 55.000</span></div><div class="pi"><span>Maracuya Smash</span><span>Rp 55.000</span></div><div class="pi"><span>Ocean Breeze</span><span>Rp 55.000</span></div><div class="pi"><span>Fruitti Tutti</span><span>Rp 55.000</span></div><div class="pi"><span>Madam's Favourite</span><span>Rp 55.000</span></div><div class="pi"><span>Mango Coco</span><span>Rp 55.000</span></div><div class="pi"><span>Solea</span><span>Rp 55.000</span></div><div class="pi"><span>Lala Berrie</span><span>Rp 55.000</span></div><div class="pi"><span>Cempedak Nectar</span><span>Rp 55.000</span></div><h2>Kombucha &amp; Tea</h2><div class="pi"><span>Kombucha Lychee</span><span>Rp 40.000</span></div><div class="pi"><span>Kombucha Strawberry</span><span>Rp 40.000</span></div><div class="pi"><span>Hot Tea Bag (English Breakfast / Chamomile / Jasmine Pearl / Peppermint)</span><span>Rp 40.000</span></div><div class="pi"><span>Hot Loose Tea (Honey Berry Sweet / Namaste / Rise &amp; Shine / Genmaicha)</span><span>Rp 40.000</span></div><div class="pi"><span>Flavored Iced Tea (Grape / Lychee / Peach)</span><span>Rp 45.000</span></div><div class="pi"><span>Iced Tea</span><span>Rp 35.000</span></div><div class="pi"><span>Wedang Jahe (Hot)</span><span>Rp 40.000</span></div><h2>Coffee</h2><div class="pi"><span>Espresso</span><span>Rp 30.000</span></div><div class="pi"><span>Americano (Hot/Iced)</span><span>Rp 35.000</span></div><div class="pi"><span>Piccolo (Hot/Iced)</span><span>Rp 40.000</span></div><div class="pi"><span>Cappuccino (Hot/Iced)</span><span>Rp 45.000</span></div><div class="pi"><span>Cafe Latte (Hot/Iced)</span><span>Rp 45.000</span></div><div class="pi"><span>Coffee Lokal Gula Aren (Hot/Iced)</span><span>Rp 50.000</span></div><div class="pi"><span>Chocolate (Hot/Iced)</span><span>Rp 45.000</span></div><div class="pi"><span>Add Syrup (Vanilla / Hazelnut)</span><span>Rp 5.000</span></div><h2>Juice</h2><div class="pi"><span>Fresh Orange Juice</span><span>Rp 75.000</span></div><div class="pi"><span>Fresh Strawberry Juice</span><span>Rp 50.000</span></div><div class="pi"><span>Fresh Mango Juice</span><span>Rp 50.000</span></div><div class="pi"><span>Fresh Guava Juice</span><span>Rp 50.000</span></div><div class="pi"><span>Fresh Honeydew Juice</span><span>Rp 50.000</span></div><div class="pi"><span>Fresh Watermelon Juice</span><span>Rp 50.000</span></div><div class="pi"><span>Chilled Orange Juice</span><span>Rp 40.000</span></div><div class="pi"><span>Chilled Cranberry Juice</span><span>Rp 40.000</span></div><div class="pi"><span>Carafe Chilled Orange Juice</span><span>Rp 125.000</span></div><div class="pi"><span>Carafe Chilled Cranberry Juice</span><span>Rp 125.000</span></div><h2>Water &amp; Ready To Drink</h2><div class="pi"><span>Mineral Water</span><span>Rp 40.000</span></div><div class="pi"><span>Sparkling Water</span><span>Rp 45.000</span></div><div class="pi"><span>Bear Brand Milk Can</span><span>Rp 50.000</span></div><div class="pi"><span>Coca Cola</span><span>Rp 40.000</span></div><div class="pi"><span>Coke Zero</span><span>Rp 40.000</span></div><div class="pi"><span>Pokka Green Tea</span><span>Rp 40.000</span></div><div class="pi"><span>Soda Water</span><span>Rp 40.000</span></div><div class="pi"><span>Sprite</span><span>Rp 40.000</span></div><div class="pi"><span>Tonic Water</span><span>Rp 40.000</span></div><div class="pi"><span>Yakult</span><span>Rp 45.000</span></div><div class="pi"><span>Red Bull</span><span>Rp 55.000</span></div><div class="pi"><span>Green Sand</span><span>Rp 40.000</span></div><h2>Beer &amp; Highball</h2><div class="pi"><span>Empire Gin Tonic (Can)</span><span>Rp 60.000</span></div><div class="pi"><span>Batavia Highball (Bottle)</span><span>Rp 60.000</span></div><div class="pi"><span>Blackjack Cola (Bottle)</span><span>Rp 60.000</span></div><div class="pi"><span>Heineken Draught (Glass)</span><span>Rp 60.000</span></div><div class="pi"><span>Bintang (Bottle)</span><span>Rp 55.000</span></div><div class="pi"><span>Bintang Radler Lemon (Bottle)</span><span>Rp 55.000</span></div><div class="pi"><span>Bintang Crystal (Bottle)</span><span>Rp 60.000</span></div><div class="pi"><span>Guinness (Bottle)</span><span>Rp 70.000</span></div><div class="pi"><span>Corona (Bottle)</span><span>Rp 95.000</span></div><div class="pi"><span>Budweiser (Bottle)</span><span>Rp 95.000</span></div><div class="pi"><span>Hoegaarden (Bottle)</span><span>Rp 120.000</span></div><h2>Soju</h2><div class="pi"><span>Soju Bomb (2 Bae Soju + 3 Bintang)</span><span>Rp 375.000</span></div><div class="pi"><span>Bae Original (Bottle)</span><span>Rp 175.000</span></div><div class="pi"><span>Bae Muscat Grape (Bottle)</span><span>Rp 175.000</span></div><div class="pi"><span>Bae Yuzu (Bottle)</span><span>Rp 175.000</span></div><div class="pi"><span>Bae Lychee (Bottle)</span><span>Rp 175.000</span></div><div class="pi"><span>Bae Plum (Bottle)</span><span>Rp 175.000</span></div><div class="pi"><span>Bae Peach Mango (Bottle)</span><span>Rp 175.000</span></div><h3 class="pc">Wine</h3><h2>Premium Champagne</h2><div class="pi"><span>Armand de Brignac (Bottle)</span><span>Rp 14.250.000</span></div><div class="pi"><span>Dom Pérignon Brut (Bottle)</span><span>Rp 12.500.000</span></div><h2>Wine of the Month</h2><div class="pi"><span>Mignon Boulard Blanc de Blancs (Bottle)</span><span>Rp 3.000.000</span></div><div class="pi"><span>Mignon Boulard Brut (Bottle)</span><span>Rp 2.000.000</span></div><div class="pi"><span>Mignon Boulard Rose (Bottle)</span><span>Rp 2.000.000</span></div><div class="pi"><span>Marques de Murrieta Gran Reserva (Bottle)</span><span>Rp 2.700.000</span></div><div class="pi"><span>Castello Banfi Belnero Toscana (Bottle)</span><span>Rp 1.700.000</span></div><div class="pi"><span>Zonin Primitivo di Manduria (Bottle)</span><span>Rp 1.300.000</span></div><div class="pi"><span>Cloudy Bay Sauvignon Blanc (Bottle)</span><span>Rp 2.000.000</span></div><h2>Red Wine</h2><div class="pi"><span>Robert Mondavi Napa Valley Cabernet Sauvignon (Bottle)</span><span>Rp 3.100.000</span></div><div class="pi"><span>Castello Banfi Brunello di Montalcino (Bottle)</span><span>Rp 2.800.000</span></div><div class="pi"><span>M.Chapoutier La Bernardine Châteauneuf-du-Pape (Bottle)</span><span>Rp 2.400.000</span></div><div class="pi"><span>Terrazas Malbec Reserva (Bottle)</span><span>Rp 1.750.000</span></div><div class="pi"><span>Louis Latour Brouilly Les Saburins 2021 (Bottle)</span><span>Rp 1.500.000</span></div><div class="pi"><span>Louis Latour Valmoussine Pinot Noir (Bottle) (sold out)</span><span>Rp 1.400.000</span></div><div class="pi"><span>Louis Latour Beaujolais Superieur (Bottle)</span><span>Rp 1.400.000</span></div><div class="pi"><span>M.Chapoutier Tradition Côtes-du-Rhône (Bottle)</span><span>Rp 1.200.000</span></div><div class="pi"><span>Torres Altos Ibericos Crianza (Bottle)</span><span>Rp 1.075.000</span></div><div class="pi"><span>Marius Avenue de la Gare Syrah (Bottle)</span><span>Rp 950.000</span></div><div class="pi"><span>Castello Banfi Chianti DOCG (Bottle)</span><span>Rp 935.000</span></div><div class="pi"><span>Robert Mondavi Woodbridge Merlot (Bottle)</span><span>Rp 925.000</span></div><div class="pi"><span>Luis Felipe Edwards Gran Reserva Merlot (Bottle)</span><span>Rp 925.000</span></div><div class="pi"><span>Marius Syrah Grenache (Bottle)</span><span>Rp 800.000</span></div><div class="pi"><span>Torres Sangre de Toro (Bottle)</span><span>Rp 750.000</span></div><div class="pi"><span>Torres Sangre de Toro (Glass)</span><span>Rp 150.000</span></div><h2>White Wine</h2><div class="pi"><span>Dr. Loosen Riesling Kabinett (Bottle)</span><span>Rp 1.500.000</span></div><div class="pi"><span>Dr. Loosen Riesling (Bottle)</span><span>Rp 935.000</span></div><div class="pi"><span>Banfi Sciandor Moscato d'Asti (Bottle)</span><span>Rp 850.000</span></div><div class="pi"><span>Torres Viña Sol Penedès (Bottle)</span><span>Rp 750.000</span></div><div class="pi"><span>Torres Viña Sol Penedès (Glass)</span><span>Rp 150.000</span></div><h2>Sparkling &amp; Champagne</h2><div class="pi"><span>Moët &amp; Chandon N.I.R (Bottle)</span><span>Rp 3.600.000</span></div><div class="pi"><span>Moët &amp; Chandon N.I.R (Double)</span><span>Rp 6.500.000</span></div><div class="pi"><span>Moët &amp; Chandon N.I.R (Triple)</span><span>Rp 8.700.000</span></div><div class="pi"><span>Moët &amp; Chandon Impérial Brut (Regular)</span><span>Rp 2.750.000</span></div><div class="pi"><span>Moët &amp; Chandon Impérial Brut (Double)</span><span>Rp 4.950.000</span></div><div class="pi"><span>Moët &amp; Chandon Impérial Brut (Triple)</span><span>Rp 7.350.000</span></div><div class="pi"><span>Moët &amp; Chandon Impérial Brut (Weekdays)</span><span>Rp 1.988.888</span></div><div class="pi"><span>Chandon Rose (Bottle)</span><span>Rp 1.050.000</span></div><div class="pi"><span>Chandon Brut (Bottle)</span><span>Rp 1.000.000</span></div><div class="pi"><span>Bellisimo Dolce Rosso (Bottle)</span><span>Rp 750.000</span></div><div class="pi"><span>Bellisimo Moscato (Bottle)</span><span>Rp 750.000</span></div><h2>Ice Wine &amp; Port</h2><div class="pi"><span>Inniskillin Gold Vidal (Bottle)</span><span>Rp 3.100.000</span></div><div class="pi"><span>Dr. Loosen Ice Wine (Bottle)</span><span>Rp 1.900.000</span></div><div class="pi"><span>Graham 20 YO (Bottle)</span><span>Rp 2.500.000</span></div><div class="pi"><span>Graham 10 YO (Bottle)</span><span>Rp 1.850.000</span></div><div class="pi"><span>Graham Late Bottled Vintage (Bottle)</span><span>Rp 1.600.000</span></div><div class="pi"><span>Graham Tawny Port (Bottle)</span><span>Rp 1.300.000</span></div><div class="pi"><span>Cape Discovery Dolicioso (Bottle)</span><span>Rp 800.000</span></div><h3 class="pc">Spirits</h3><h2>Promo 988.888</h2><div class="pi"><span>Baileys Irish</span><span>Rp 988.888</span></div><div class="pi"><span>Chivas Regal 12</span><span>Rp 988.888</span></div><div class="pi"><span>Cointreau</span><span>Rp 988.888</span></div><div class="pi"><span>Jagermeister</span><span>Rp 988.888</span></div><div class="pi"><span>Jameson</span><span>Rp 988.888</span></div><h2>Promo 1.588.888</h2><div class="pi"><span>Gin Hendrick's</span><span>Rp 1.588.888</span></div><div class="pi"><span>Vodka Grey Goose</span><span>Rp 1.588.888</span></div><h2>Promo 1.788.888</h2><div class="pi"><span>Don Julio Blanco</span><span>Rp 1.788.888</span></div><div class="pi"><span>Glenlivet 12</span><span>Rp 1.788.888</span></div><h2>Promo 1.988.888</h2><div class="pi"><span>Aberlour 12</span><span>Rp 1.988.888</span></div><div class="pi"><span>Chivas Regal Crystal Gold</span><span>Rp 1.988.888</span></div><div class="pi"><span>Don Julio Reposado</span><span>Rp 1.988.888</span></div><div class="pi"><span>Don Julio Anejo</span><span>Rp 1.988.888</span></div><div class="pi"><span>Hennessy VSOP Cognac</span><span>Rp 1.988.888</span></div><div class="pi"><span>Moët Chandon Brut</span><span>Rp 1.988.888</span></div><h2>Promo 2.888.888 &amp; 5.888.888</h2><div class="pi"><span>Glenlivet 15</span><span>Rp 2.888.888</span></div><div class="pi"><span>Aberlour 18</span><span>Rp 5.888.888</span></div><div class="pi"><span>Clase Azul Reposado</span><span>Rp 5.888.888</span></div><div class="pi"><span>Don Julio 1942</span><span>Rp 5.888.888</span></div><div class="pi"><span>Hennessy XO</span><span>Rp 5.888.888</span></div><h2>Special Package &amp; Premium Bottles</h2><div class="pi"><span>Hennessy VSOP Jeroboam 3 Ltrs</span><span>Rp 12.500.000</span></div><div class="pi"><span>Hennessy XO Jeroboam 3 Ltrs</span><span>Rp 26.500.000</span></div><div class="pi"><span>Suntory Hibiki 21 Years</span><span>Rp 30.000.000</span></div><div class="pi"><span>Glenlivet 21</span><span>Rp 8.000.000</span></div><div class="pi"><span>Glenlivet 25</span><span>Rp 16.000.000</span></div><div class="pi"><span>Balvenie 25yrs Rare Marriages</span><span>Rp 30.000.000</span></div><div class="pi"><span>Balvenie 30yrs Rare Marriages</span><span>Rp 110.000.000</span></div><div class="pi"><span>Hennessy Paradis</span><span>Rp 30.000.000</span></div><div class="pi"><span>Martell Chanteloupe XXO</span><span>Rp 13.750.000</span></div><div class="pi"><span>Don Julio 1942 Ultima Reserva</span><span>Rp 15.000.000</span></div><div class="pi"><span>Clase Azul Gold</span><span>Rp 15.200.000</span></div><h2>Cognac Promotion</h2><div class="pi"><span>James Hennessy Twin</span><span>Rp 6.850.000</span></div><div class="pi"><span>James Hennessy Triple</span><span>Rp 10.150.000</span></div><div class="pi"><span>Hennessy VSOP Twin</span><span>Rp 5.675.000</span></div><div class="pi"><span>Hennessy VSOP Triple</span><span>Rp 8.425.000</span></div><div class="pi"><span>Hennessy XO Twin</span><span>Rp 13.050.000</span></div><div class="pi"><span>Hennessy XO Triple</span><span>Rp 19.375.000</span></div><h2>Single Malt Promotion</h2><div class="pi"><span>Aberlour 12 Double</span><span>Rp 5.600.000</span></div><div class="pi"><span>Aberlour 12 Triple</span><span>Rp 8.300.000</span></div><div class="pi"><span>Aberlour 16 Twin</span><span>Rp 10.800.000</span></div><div class="pi"><span>Aberlour 16 Triple</span><span>Rp 16.025.000</span></div><div class="pi"><span>Aberlour 18 Twin</span><span>Rp 13.500.000</span></div><div class="pi"><span>Aberlour 18 Triple</span><span>Rp 20.025.000</span></div><div class="pi"><span>Glenlivet 12 Twin</span><span>Rp 4.500.000</span></div><div class="pi"><span>Glenlivet 12 Triple</span><span>Rp 6.675.000</span></div><div class="pi"><span>Glenlivet 15 Twin</span><span>Rp 6.300.000</span></div><div class="pi"><span>Glenlivet 15 Triple</span><span>Rp 9.350.000</span></div><div class="pi"><span>Glenlivet 18 Twin</span><span>Rp 7.650.000</span></div><div class="pi"><span>Glenlivet 18 Triple</span><span>Rp 11.350.000</span></div><div class="pi"><span>Keris Double</span><span>Rp 4.325.000</span></div><h2>Tequila Promotion</h2><div class="pi"><span>Don Julio Reposado Double</span><span>Rp 4.500.000</span></div><div class="pi"><span>Don Julio Reposado Triple</span><span>Rp 6.675.000</span></div><div class="pi"><span>Don Julio Anejo Double</span><span>Rp 5.050.000</span></div><div class="pi"><span>Don Julio Anejo Triple</span><span>Rp 7.500.000</span></div><div class="pi"><span>Don Julio 1942 Extra Anejo Double</span><span>Rp 12.600.000</span></div><div class="pi"><span>Don Julio 1942 Extra Anejo Triple</span><span>Rp 18.700.000</span></div><div class="pi"><span>Don Julio 1942 Rosado Double</span><span>Rp 10.800.000</span></div><div class="pi"><span>Don Julio 1942 Rosado Triple</span><span>Rp 16.025.000</span></div><h2>Vodka &amp; Gin Promotion</h2><div class="pi"><span>Grey Goose Altius Double</span><span>Rp 8.100.000</span></div><div class="pi"><span>Grey Goose Twin</span><span>Rp 3.425.000</span></div><div class="pi"><span>Hendrick's Double</span><span>Rp 3.600.000</span></div><h2>Cognac</h2><div class="pi"><span>Hennessy VSOP (Bottle)</span><span>Rp 3.150.000</span></div><div class="pi"><span>Hennessy VSOP (Glass)</span><span>Rp 280.000</span></div><div class="pi"><span>James Hennessy (Bottle)</span><span>Rp 3.800.000</span></div><div class="pi"><span>Hennessy XO (Bottle)</span><span>Rp 7.250.000</span></div><div class="pi"><span>Martell Cordon Bleu (Bottle)</span><span>Rp 6.500.000</span></div><h2>Single Malt</h2><div class="pi"><span>Aberlour 12 (Bottle)</span><span>Rp 3.100.000</span></div><div class="pi"><span>Aberlour 12 (Glass)</span><span>Rp 280.000</span></div><div class="pi"><span>Aberlour 16 (Bottle)</span><span>Rp 6.000.000</span></div><div class="pi"><span>Aberfeldy 21 (Bottle)</span><span>Rp 7.500.000</span></div><div class="pi"><span>Aberlour 18 (Bottle)</span><span>Rp 7.500.000</span></div><div class="pi"><span>Balvenie 12 (Bottle)</span><span>Rp 3.100.000</span></div><div class="pi"><span>Balvenie 14 (Bottle)</span><span>Rp 4.200.000</span></div><div class="pi"><span>Balvenie 16 French Oak (Bottle)</span><span>Rp 6.300.000</span></div><div class="pi"><span>The Dalmore King Alexander (Bottle)</span><span>Rp 9.500.000</span></div><div class="pi"><span>Glenfiddich 12 (Bottle)</span><span>Rp 2.500.000</span></div><div class="pi"><span>Glenfiddich 15 (Bottle)</span><span>Rp 3.200.000</span></div><div class="pi"><span>Glenfiddich 18 (Bottle)</span><span>Rp 3.950.000</span></div><div class="pi"><span>Glenlivet 12 (Bottle)</span><span>Rp 2.500.000</span></div><div class="pi"><span>Glenlivet 12 (Glass)</span><span>Rp 240.000</span></div><div class="pi"><span>Glenlivet 15 (Bottle)</span><span>Rp 3.300.000</span></div><div class="pi"><span>Glenlivet 18 (Bottle)</span><span>Rp 4.000.000</span></div><div class="pi"><span>Macallan 12 (Bottle)</span><span>Rp 4.250.000</span></div><div class="pi"><span>Macallan 12 Sherry Oak, limited (Bottle)</span><span>Rp 5.100.000</span></div><div class="pi"><span>Macallan 15 (Bottle)</span><span>Rp 6.300.000</span></div><div class="pi"><span>Macallan 18 (Bottle)</span><span>Rp 16.000.000</span></div><div class="pi"><span>Macallan 18 Sherry Oak, limited (Bottle)</span><span>Rp 18.000.000</span></div><div class="pi"><span>Singleton 12 Dufftown (Bottle)</span><span>Rp 2.600.000</span></div><div class="pi"><span>Singleton 12 Glen Ord (Bottle)</span><span>Rp 2.700.000</span></div><div class="pi"><span>Singleton 15 Dufftown (Bottle)</span><span>Rp 3.350.000</span></div><div class="pi"><span>Singleton 15 Glen Ord (Bottle)</span><span>Rp 3.450.000</span></div><div class="pi"><span>Singleton 18 Dufftown (Bottle)</span><span>Rp 4.500.000</span></div><div class="pi"><span>Singleton 18 Glen Ord (Bottle)</span><span>Rp 4.600.000</span></div><div class="pi"><span>Keris (Bottle)</span><span>Rp 2.400.000</span></div><h2>Tequila</h2><div class="pi"><span>Don Julio Blanco (Bottle)</span><span>Rp 1.900.000</span></div><div class="pi"><span>Don Julio Blanco (Glass)</span><span>Rp 175.000</span></div><div class="pi"><span>Don Julio Reposado (Bottle)</span><span>Rp 2.500.000</span></div><div class="pi"><span>Don Julio Anejo (Bottle)</span><span>Rp 2.800.000</span></div><div class="pi"><span>Don Julio 1942 Rosado (Bottle)</span><span>Rp 5.850.000</span></div><div class="pi"><span>Don Julio 1942 Extra Anejo (Bottle)</span><span>Rp 7.000.000</span></div><div class="pi"><span>Don Julio 1942 Extra Anejo Magnum (Bottle)</span><span>Rp 14.000.000</span></div><div class="pi"><span>1800 Milenio (Bottle)</span><span>Rp 7.700.000</span></div><div class="pi"><span>Clase Azul Reposado (Bottle)</span><span>Rp 8.500.000</span></div><div class="pi"><span>8 Reserve (Bottle)</span><span>Rp 8.800.000</span></div><h2>Blended &amp; Other Whisky</h2><div class="pi"><span>Chivas Regal Crystal Gold (Bottle)</span><span>Rp 3.000.000</span></div><div class="pi"><span>Chivas Regal 12 (Bottle)</span><span>Rp 1.650.000</span></div><div class="pi"><span>Chivas Regal 12 (Glass)</span><span>Rp 200.000</span></div><div class="pi"><span>Chivas Regal 18 (Bottle)</span><span>Rp 3.000.000</span></div><div class="pi"><span>Chivas Royal Salute 21 (Bottle)</span><span>Rp 5.625.000</span></div><div class="pi"><span>Monkey Shoulder (Bottle)</span><span>Rp 1.900.000</span></div><div class="pi"><span>Hibiki Harmony (Bottle)</span><span>Rp 5.250.000</span></div><div class="pi"><span>Batavia Whisky (Bottle)</span><span>Rp 1.000.000</span></div><div class="pi"><span>Batavia Black Whisky (Bottle)</span><span>Rp 1.100.000</span></div><div class="pi"><span>Black Jack Whisky (Bottle)</span><span>Rp 1.000.000</span></div><div class="pi"><span>John Jameson (Bottle)</span><span>Rp 1.600.000</span></div><h2>Vodka &amp; Gin</h2><div class="pi"><span>Belvedere Pure (Bottle)</span><span>Rp 2.000.000</span></div><div class="pi"><span>Belvedere 10 (Bottle)</span><span>Rp 5.000.000</span></div><div class="pi"><span>Grey Goose (Bottle)</span><span>Rp 1.900.000</span></div><div class="pi"><span>Grey Goose (Glass)</span><span>Rp 210.000</span></div><div class="pi"><span>Grey Goose Altius (Bottle)</span><span>Rp 4.500.000</span></div><div class="pi"><span>Hendrick's (Bottle)</span><span>Rp 2.000.000</span></div><div class="pi"><span>Hendrick's (Glass)</span><span>Rp 220.000</span></div><div class="pi"><span>Hendrick's Flora Adora (Bottle)</span><span>Rp 2.175.000</span></div><div class="pi"><span>Hendrick's Grand Cabaret (Bottle)</span><span>Rp 2.175.000</span></div><h2>Aperitif &amp; Digestif</h2><div class="pi"><span>Baileys Irish (Bottle)</span><span>Rp 1.400.000</span></div><div class="pi"><span>Baileys Irish (Glass)</span><span>Rp 140.000</span></div><div class="pi"><span>Jägermeister Ice Cold (Bottle)</span><span>Rp 1.400.000</span></div><div class="pi"><span>Jägermeister Ice Cold (Glass)</span><span>Rp 140.000</span></div><div class="pi"><span>Cointreau (Bottle)</span><span>Rp 1.500.000</span></div><div class="pi"><span>Cointreau (Glass)</span><span>Rp 125.000</span></div><div class="pi"><span>Sambuca (Glass)</span><span>Rp 125.000</span></div><div class="pi"><span>Midori (Glass)</span><span>Rp 125.000</span></div><div class="pi"><span>Malibu (Glass)</span><span>Rp 125.000</span></div><div class="pi"><span>Kahlua (Glass)</span><span>Rp 125.000</span></div><h3 class="pc">Shisha &amp; Cigar</h3><h2>Shisha</h2><div class="pi"><span>Cheese Waffle (Waffle, Cheese, Chocolate, Ice)</span><span>Rp 275.000</span></div><div class="pi"><span>Hookah Sugar Rush (Berries, Bubble Gum, Lychee, Ice)</span><span>Rp 275.000</span></div><div class="pi"><span>Tropical Mango (Mango, Passion Fruit, Pineapple, Mint)</span><span>Rp 275.000</span></div><div class="pi"><span>Melon All The Way (Midori, Melon)</span><span>Rp 275.000</span></div><div class="pi"><span>Milkshake (Baileys, Strawberry, Chocolate, Milk)</span><span>Rp 275.000</span></div><div class="pi"><span>Long Island (Cointreau, Cola, Kiwi, Lemon)</span><span>Rp 325.000</span></div><div class="pi"><span>Pina Rastafara (Pineapple, Coconut, Mint)</span><span>Rp 325.000</span></div><div class="pi"><span>Ciao Bello (Vanilla, Cappuccino)</span><span>Rp 275.000</span></div><div class="pi"><span>Korean Freaks (Yakult, Soju, Strawberry)</span><span>Rp 325.000</span></div><div class="pi"><span>Berries Lover (Strawberry, Lychee, Watermelon, Mint)</span><span>Rp 325.000</span></div><div class="pi"><span>Purple Bliss (Grape, Blackcurrant, Lemon)</span><span>Rp 275.000</span></div><div class="pi"><span>The Apple of My Eye (Double Apple, Mint)</span><span>Rp 275.000</span></div><div class="pi"><span>Hookah Lychee Tea</span><span>Rp 275.000</span></div><div class="pi"><span>Chocolate &amp; Nut (Chocolate, Almond, Milk)</span><span>Rp 275.000</span></div><div class="pi"><span>Additional Ice Booster</span><span>Rp 50.000</span></div><h2>Cigar</h2><div class="pi"><span>Cao Pilon Robusto</span><span>Rp 350.000</span></div><div class="pi"><span>Gurkha Bourbon Corona</span><span>Rp 450.000</span></div><div class="pi"><span>Gurkha Royal Challenge</span><span>Rp 700.000</span></div><div class="pi"><span>Gurkha 15Y Limitada Solara</span><span>Rp 550.000</span></div><div class="pi"><span>Silencio Los Rios Robusto</span><span>Rp 785.000</span></div><div class="pi"><span>Silencio Red Dot Robusto</span><span>Rp 700.000</span></div><div class="pi"><span>Balmoral Anejo XO Gran</span><span>Rp 600.000</span></div><div class="pi"><span>Macanudo Inspirado White Robusto</span><span>Rp 325.000</span></div><div class="pi"><span>Macanudo Inspirado Orange Robusto</span><span>Rp 325.000</span></div><h2>Breakage</h2><div class="pi"><span>Breakages Bowl</span><span>Rp 100.000</span></div><div class="pi"><span>Breakages Bong</span><span>Rp 2.000.000</span></div><div class="pi"><span>Breakages Hose</span><span>Rp 100.000</span></div><div class="pi"><span>Breakage Ice Booster</span><span>Rp 250.000</span></div><h3 class="pc">Others</h3><h2>Veev &amp; Terea</h2><div class="pi"><span>Veev Now Ultra (Red Melon / Strawberry / Blue Raspberry / Mango / Sour Apple / Grape)</span><span>Rp 120.000</span></div><div class="pi"><span>Terea Classic (Bronze / Sienna / Apricity)</span><span>Rp 50.000</span></div><div class="pi"><span>Terea Menthol (Blue / Green / Bright Wave / Purple Wave / Black Green / Yugen)</span><span>Rp 50.000</span></div><div class="pi"><span>Terea Clove (Golden / Auburn / Emerald / Berrine / Mulint)</span><span>Rp 50.000</span></div><div class="pi"><span>Terea Indonesian Clove (Scarlet / Minago)</span><span>Rp 50.000</span></div><div class="pi"><span>Terea Menthol Capsules (Oasis Pearl / Sun Pearl / Riviera Pearl / Black Ruby)</span><span>Rp 55.000</span></div><h2>Candies</h2><div class="pi"><span>Fisherman's Friend Original</span><span>Rp 50.000</span></div><div class="pi"><span>Impact Peach</span><span>Rp 50.000</span></div><div class="pi"><span>Impact Strawberry</span><span>Rp 50.000</span></div><div class="pi"><span>Impact Honeydew</span><span>Rp 50.000</span></div><div class="pi"><span>Intact Fresh Mint</span><span>Rp 50.000</span></div><h2>Others</h2><div class="pi"><span>Hangover Cure (Bounceback)</span><span>Rp 90.000</span></div><div class="pi"><span>Blanket</span><span>Rp 100.000</span></div><div class="pi"><span>Rent</span><span>Rp 100.000</span></div><div class="pi"><span>Damage / Loss</span><span>Rp 300.000</span></div><h2>Cigarettes</h2><div class="pi"><span>Sampoerna Mild</span><span>Rp 70.000</span></div><div class="pi"><span>Sampoerna Menthol</span><span>Rp 70.000</span></div><div class="pi"><span>Esse Double Change</span><span>Rp 70.000</span></div><div class="pi"><span>Marlboro Red</span><span>Rp 80.000</span></div><div class="pi"><span>Marlboro White</span><span>Rp 80.000</span></div><div class="pi"><span>Marlboro Ice Burst</span><span>Rp 80.000</span></div><div class="pi"><span>Esse Applemint</span><span>Rp 70.000</span></div><div class="pi"><span>Avolution Mild</span><span>Rp 70.000</span></div></section>
+<div id="cart"><div class="ci">
+<div id="det"></div>
+<div class="row sm"><span>Subtotal</span><span id="sub">Rp 0</span></div>
+<div class="row sm"><span>PPN 21%</span><span id="tax">Rp 0</span></div>
+<div class="row"><span class="tot">Total</span><span class="tot" id="tot">Rp 0</span></div>
+<div class="act"><button id="tg">Lihat pesanan (0)</button><button id="cp" class="p">Salin ringkasan</button><button id="rs">Reset</button></div>
+</div></div>
+<script>
+document.documentElement.classList.remove('nojs');
+const DATA=`#Dining
+@Special Offers
+Bundling Chicken Wings Series|425
+Cempedak Series|295
+@Choco Mint Christmas Dessert
+London Mint Affair|85
+Reindeer's Mint Rocher|95
+Chocomint Mochi Noir|105
+Guanaja Mint Skillet|95
+Ginger Cookie|25
+Crack Choco Mint|50
+@First Things First
+Grilled Asparagus|145|s
+Thai Chilli Oyster|125|s
+Truffle Croquetas|85
+Roaliflower|80
+Beef Cracklin' Bomb|90
+Strip(loin) Feast|185
+Oyster Granita|125
+Lobster on Toast|210|s
+Escargot, Parmigiano Aglio|105
+Avocean Salmon Tacos|115|s
+Pull Beef Tacos|85|x
+@Warm & Leafy
+Caesar Show|130
+Zuppa Clam Chowder|125
+7 Shades of Kale|90
+Diced Watermelon & Friends|115
+Penicillin Soup|75
+Truffle Mushroom Soup|85
+@Rice Me Up
+African Chicken|135
+Grilled Oxtail|245
+Jimbaran Smokey Prawn|165|s
+Nusantara Crispy Duck|175
+Krabby Yakimeshi|120
+Barramundi Sauce Nyonya|155
+Wagyu Galbi Cabe Ijo Fried Rice|285|x
+Black Squid Ink Rice|115
+Ossobuco Nasi Lemak|235
+Bone Marrow Wagyu Soto|245|x
+48H Slow Cooked Beef Cheeks|220
+Beef Karubi with Honey|235|x
+Duck Confit Aromatic Fried Rice|220
+Rice Wagyu MB 9+ Steak & Egg|180
+Lobster Baked Rice|195
+Beef Shank Penyet|175|s
+Kungpao Chicken|115|s
+Chicken Steak Ketumbar|115|sx
+Chiffon Egg Rice with Beef|135
+Orange Prawn with Rice|135
+@Slurp & Twirl
+Tiger Prawn Laksa|185|s
+Topsirloin 9+ Char Kway Teow|180
+Short Ribs Risotto alla Milanese|265
+Wagyu MB 9+ Bolar Blade Pappardelle|190
+King Prawn and Olio|175|s
+When Pesto Meet Katsu|115
+Scallop Mac N Cheese|205
+Gyukatsu Rigatoni|265
+Chicken Balotine Dry Ramen|115|s
+King Prawn Creamy Marinara|225|s
+Scallop Garlic Pasta|195
+Seafood Tomyum Mama|115|s
+Quattro Fungi Pasta|115|s
+@Just The Main
+Roasted Chicken Maryland|155
+BFC|220
+Crispy Skin Salmon|195
+Wagyu Patties Beef Burger|185|s
+Beef Backribs BBQ (Full)|485|s
+Surf 'N Turf|815
+Seafood Feast|1500
+Fillet O Fish|115
+@So We 'Meat' Again
+Flaming Tomahawk (/100g)|335
+Black Angus Ribeye|535
+Black Angus Tenderloin|455
+Aus Wagyu MB 6-7 Striploin|795
+Aus Wagyu MB 6-7 Ribeye|795
+Porterhouse Wagyu MB 6-7|1955
+Tomahawk Wagyu MB 8-9 (/100g)|315
+@Side Dish
+Chili Corn|35
+Garden Salad|45
+Onion Ring|75
+Not Your Basic French (Fries)|65
+Mashed Potato|55
+Ubi & Ube|65
+Creamy Spinach|65
+Sautéed Mushroom|65
+Midnight Garlic Bread|65
+@Add Ons & Sauce
+Foie Gras|275
+Lobster|275
+Sauce Chimichurri|30
+Sauce Creamy Mushroom|30
+Sauce Beef au Jus|30
+Sauce Green Peppercorn|30
+@Vegetarian
+Grilled Eggplant with Furikake Rice|75
+Mushroom Burger|115
+Mushroom Fussili|95
+@Happily Ever After (Dessert)
+Choco Mousse Dubai Chewy Kunafa|135
+Cempedak Tartine|75
+Pistachio Affogato|75
+Strawberry Brûlée Bread Pudding|105
+Chocolate Profiteroles Au Craquelin|110
+Tiramisù al Pistacchio|135
+Putu Ayu Lava Cake|75
+Hidden Paradise|95
+Lost Forest|130
+Fruit Platter|200
+@Pair For Your Drink
+Siam Crispy Beef Bites|65
+Chicken Wings Series|235|s
+Nachos Platter|175
+Hunger Platter|335|s
+Big Platter|265|s
+Gyoza|85
+Tori Kawa Shioyaki|75|s
+Salt & Spicy Edamame|55|s
+S&P Tofu|55|s
+Sinfully Spiced Skins|65|s
+Cartilage With Garlic Aioli|55
+Flying Without Wings|85
+Hot Chicken Nashville|85
+Ebi Karaage|80
+Calamari Crunch|85|s
+Mushroom Fritters|85
+Better Than Irvin's Fish Skin|95
+Chicken Mala|85|s
+Ehire|85
+Cashew Nut|75
+Garlic Peanut|55
+Truffle Chips & Sausages|105
+Spam Chips|85|s
+Truffle Crispy Enoki|55
+Edamamme Crunch|50
+#Beverages
+@Christmas Wonderland
+Ruby Noel|55
+Santa Berry Fizz|55
+Crack Choco Mint|50
+Mr Peanutbread|150
+@Matcha Series
+Iced Matcha|65
+Matcha Latte|65
+Matcha Strawberry|70
+Ice Coffee Matcha|70
+@Honey Lemon Series
+Pandan Crush|50
+Ice Honey Lemon|50
+Hot Honey Lemon|50
+@Signature Cocktail
+J.A.V Colada|150
+The Lantern|150
+Pigment Degradation|150
+Kyoto Blossom|150
+The Art of Galerie|150
+Lemonade Cinema|150
+Chocorocher|150
+Dance with the Cloud|150
+Orange Mama|180
+U're "JUSTMINE"|150
+Blow Pods|130
+Berry Berry Good|180
+Cempedak Au Rum|150
+Cola Foya|150
+Laughing Balloon|150
+@Classic Cocktail
+Amaretto Sour|150
+Mai Tai|150
+Illusion|150
+Negroni|150
+Singapore Sling|150
+Lychee Martini|150
+Old Fashioned|150
+Mojito|150
+Long Island|150
+Margarita (by Don Julio)|170
+Espresso Martini|130
+Caipirovska|130
+Cosmopolitan|150
+B 52|130
+Tequila Sunrise (by Don Julio)|170
+Whisky Sour|130
+Piña Colada|130
+Flaming Waterfall|200
+@Mocktail
+Asian Refresher|55
+Brazillian Lemonade|55
+Pink Blossom|55
+Milo Dino|55
+Maracuya Smash|55
+Ocean Breeze|55
+Fruitti Tutti|55
+Madam's Favourite|55
+Mango Coco|55
+Solea|55
+Lala Berrie|55
+Cempedak Nectar|55
+@Kombucha & Tea
+Kombucha Lychee|40
+Kombucha Strawberry|40
+Hot Tea Bag (English Breakfast / Chamomile / Jasmine Pearl / Peppermint)|40
+Hot Loose Tea (Honey Berry Sweet / Namaste / Rise & Shine / Genmaicha)|40
+Flavored Iced Tea (Grape / Lychee / Peach)|45
+Iced Tea|35
+Wedang Jahe (Hot)|40
+@Coffee
+Espresso|30
+Americano (Hot/Iced)|35
+Piccolo (Hot/Iced)|40
+Cappuccino (Hot/Iced)|45
+Cafe Latte (Hot/Iced)|45
+Coffee Lokal Gula Aren (Hot/Iced)|50
+Chocolate (Hot/Iced)|45
+Add Syrup (Vanilla / Hazelnut)|5
+@Juice
+Fresh Orange Juice|75
+Fresh Strawberry Juice|50
+Fresh Mango Juice|50
+Fresh Guava Juice|50
+Fresh Honeydew Juice|50
+Fresh Watermelon Juice|50
+Chilled Orange Juice|40
+Chilled Cranberry Juice|40
+Carafe Chilled Orange Juice|125
+Carafe Chilled Cranberry Juice|125
+@Water & Ready To Drink
+Mineral Water|40
+Sparkling Water|45
+Bear Brand Milk Can|50
+Coca Cola|40
+Coke Zero|40
+Pokka Green Tea|40
+Soda Water|40
+Sprite|40
+Tonic Water|40
+Yakult|45
+Red Bull|55
+Green Sand|40
+@Beer & Highball
+Empire Gin Tonic (Can)|60
+Batavia Highball (Bottle)|60
+Blackjack Cola (Bottle)|60
+Heineken Draught (Glass)|60
+Bintang (Bottle)|55
+Bintang Radler Lemon (Bottle)|55
+Bintang Crystal (Bottle)|60
+Guinness (Bottle)|70
+Corona (Bottle)|95
+Budweiser (Bottle)|95
+Hoegaarden (Bottle)|120
+@Soju
+Soju Bomb (2 Bae Soju + 3 Bintang)|375
+Bae Original (Bottle)|175
+Bae Muscat Grape (Bottle)|175
+Bae Yuzu (Bottle)|175
+Bae Lychee (Bottle)|175
+Bae Plum (Bottle)|175
+Bae Peach Mango (Bottle)|175
+#Wine
+@Premium Champagne
+Armand de Brignac (Bottle)|14250
+Dom Pérignon Brut (Bottle)|12500
+@Wine of the Month
+Mignon Boulard Blanc de Blancs (Bottle)|3000
+Mignon Boulard Brut (Bottle)|2000
+Mignon Boulard Rose (Bottle)|2000
+Marques de Murrieta Gran Reserva (Bottle)|2700
+Castello Banfi Belnero Toscana (Bottle)|1700
+Zonin Primitivo di Manduria (Bottle)|1300
+Cloudy Bay Sauvignon Blanc (Bottle)|2000
+@Red Wine
+Robert Mondavi Napa Valley Cabernet Sauvignon (Bottle)|3100
+Castello Banfi Brunello di Montalcino (Bottle)|2800
+M.Chapoutier La Bernardine Châteauneuf-du-Pape (Bottle)|2400
+Terrazas Malbec Reserva (Bottle)|1750
+Louis Latour Brouilly Les Saburins 2021 (Bottle)|1500
+Louis Latour Valmoussine Pinot Noir (Bottle)|1400|x
+Louis Latour Beaujolais Superieur (Bottle)|1400
+M.Chapoutier Tradition Côtes-du-Rhône (Bottle)|1200
+Torres Altos Ibericos Crianza (Bottle)|1075
+Marius Avenue de la Gare Syrah (Bottle)|950
+Castello Banfi Chianti DOCG (Bottle)|935
+Robert Mondavi Woodbridge Merlot (Bottle)|925
+Luis Felipe Edwards Gran Reserva Merlot (Bottle)|925
+Marius Syrah Grenache (Bottle)|800
+Torres Sangre de Toro (Bottle)|750
+Torres Sangre de Toro (Glass)|150
+@White Wine
+Dr. Loosen Riesling Kabinett (Bottle)|1500
+Dr. Loosen Riesling (Bottle)|935
+Banfi Sciandor Moscato d'Asti (Bottle)|850
+Torres Viña Sol Penedès (Bottle)|750
+Torres Viña Sol Penedès (Glass)|150
+@Sparkling & Champagne
+Moët & Chandon N.I.R (Bottle)|3600
+Moët & Chandon N.I.R (Double)|6500
+Moët & Chandon N.I.R (Triple)|8700
+Moët & Chandon Impérial Brut (Regular)|2750
+Moët & Chandon Impérial Brut (Double)|4950
+Moët & Chandon Impérial Brut (Triple)|7350
+Moët & Chandon Impérial Brut (Weekdays)|1988.888
+Chandon Rose (Bottle)|1050
+Chandon Brut (Bottle)|1000
+Bellisimo Dolce Rosso (Bottle)|750
+Bellisimo Moscato (Bottle)|750
+@Ice Wine & Port
+Inniskillin Gold Vidal (Bottle)|3100
+Dr. Loosen Ice Wine (Bottle)|1900
+Graham 20 YO (Bottle)|2500
+Graham 10 YO (Bottle)|1850
+Graham Late Bottled Vintage (Bottle)|1600
+Graham Tawny Port (Bottle)|1300
+Cape Discovery Dolicioso (Bottle)|800
+#Spirits
+@Promo 988.888
+Baileys Irish|988.888
+Chivas Regal 12|988.888
+Cointreau|988.888
+Jagermeister|988.888
+Jameson|988.888
+@Promo 1.588.888
+Gin Hendrick's|1588.888
+Vodka Grey Goose|1588.888
+@Promo 1.788.888
+Don Julio Blanco|1788.888
+Glenlivet 12|1788.888
+@Promo 1.988.888
+Aberlour 12|1988.888
+Chivas Regal Crystal Gold|1988.888
+Don Julio Reposado|1988.888
+Don Julio Anejo|1988.888
+Hennessy VSOP Cognac|1988.888
+Moët Chandon Brut|1988.888
+@Promo 2.888.888 & 5.888.888
+Glenlivet 15|2888.888
+Aberlour 18|5888.888
+Clase Azul Reposado|5888.888
+Don Julio 1942|5888.888
+Hennessy XO|5888.888
+@Special Package & Premium Bottles
+Hennessy VSOP Jeroboam 3 Ltrs|12500
+Hennessy XO Jeroboam 3 Ltrs|26500
+Suntory Hibiki 21 Years|30000
+Glenlivet 21|8000
+Glenlivet 25|16000
+Balvenie 25yrs Rare Marriages|30000
+Balvenie 30yrs Rare Marriages|110000
+Hennessy Paradis|30000
+Martell Chanteloupe XXO|13750
+Don Julio 1942 Ultima Reserva|15000
+Clase Azul Gold|15200
+@Cognac Promotion
+James Hennessy Twin|6850
+James Hennessy Triple|10150
+Hennessy VSOP Twin|5675
+Hennessy VSOP Triple|8425
+Hennessy XO Twin|13050
+Hennessy XO Triple|19375
+@Single Malt Promotion
+Aberlour 12 Double|5600
+Aberlour 12 Triple|8300
+Aberlour 16 Twin|10800
+Aberlour 16 Triple|16025
+Aberlour 18 Twin|13500
+Aberlour 18 Triple|20025
+Glenlivet 12 Twin|4500
+Glenlivet 12 Triple|6675
+Glenlivet 15 Twin|6300
+Glenlivet 15 Triple|9350
+Glenlivet 18 Twin|7650
+Glenlivet 18 Triple|11350
+Keris Double|4325
+@Tequila Promotion
+Don Julio Reposado Double|4500
+Don Julio Reposado Triple|6675
+Don Julio Anejo Double|5050
+Don Julio Anejo Triple|7500
+Don Julio 1942 Extra Anejo Double|12600
+Don Julio 1942 Extra Anejo Triple|18700
+Don Julio 1942 Rosado Double|10800
+Don Julio 1942 Rosado Triple|16025
+@Vodka & Gin Promotion
+Grey Goose Altius Double|8100
+Grey Goose Twin|3425
+Hendrick's Double|3600
+@Cognac
+Hennessy VSOP (Bottle)|3150
+Hennessy VSOP (Glass)|280
+James Hennessy (Bottle)|3800
+Hennessy XO (Bottle)|7250
+Martell Cordon Bleu (Bottle)|6500
+@Single Malt
+Aberlour 12 (Bottle)|3100
+Aberlour 12 (Glass)|280
+Aberlour 16 (Bottle)|6000
+Aberfeldy 21 (Bottle)|7500
+Aberlour 18 (Bottle)|7500
+Balvenie 12 (Bottle)|3100
+Balvenie 14 (Bottle)|4200
+Balvenie 16 French Oak (Bottle)|6300
+The Dalmore King Alexander (Bottle)|9500
+Glenfiddich 12 (Bottle)|2500
+Glenfiddich 15 (Bottle)|3200
+Glenfiddich 18 (Bottle)|3950
+Glenlivet 12 (Bottle)|2500
+Glenlivet 12 (Glass)|240
+Glenlivet 15 (Bottle)|3300
+Glenlivet 18 (Bottle)|4000
+Macallan 12 (Bottle)|4250
+Macallan 12 Sherry Oak, limited (Bottle)|5100
+Macallan 15 (Bottle)|6300
+Macallan 18 (Bottle)|16000
+Macallan 18 Sherry Oak, limited (Bottle)|18000
+Singleton 12 Dufftown (Bottle)|2600
+Singleton 12 Glen Ord (Bottle)|2700
+Singleton 15 Dufftown (Bottle)|3350
+Singleton 15 Glen Ord (Bottle)|3450
+Singleton 18 Dufftown (Bottle)|4500
+Singleton 18 Glen Ord (Bottle)|4600
+Keris (Bottle)|2400
+@Tequila
+Don Julio Blanco (Bottle)|1900
+Don Julio Blanco (Glass)|175
+Don Julio Reposado (Bottle)|2500
+Don Julio Anejo (Bottle)|2800
+Don Julio 1942 Rosado (Bottle)|5850
+Don Julio 1942 Extra Anejo (Bottle)|7000
+Don Julio 1942 Extra Anejo Magnum (Bottle)|14000
+1800 Milenio (Bottle)|7700
+Clase Azul Reposado (Bottle)|8500
+8 Reserve (Bottle)|8800
+@Blended & Other Whisky
+Chivas Regal Crystal Gold (Bottle)|3000
+Chivas Regal 12 (Bottle)|1650
+Chivas Regal 12 (Glass)|200
+Chivas Regal 18 (Bottle)|3000
+Chivas Royal Salute 21 (Bottle)|5625
+Monkey Shoulder (Bottle)|1900
+Hibiki Harmony (Bottle)|5250
+Batavia Whisky (Bottle)|1000
+Batavia Black Whisky (Bottle)|1100
+Black Jack Whisky (Bottle)|1000
+John Jameson (Bottle)|1600
+@Vodka & Gin
+Belvedere Pure (Bottle)|2000
+Belvedere 10 (Bottle)|5000
+Grey Goose (Bottle)|1900
+Grey Goose (Glass)|210
+Grey Goose Altius (Bottle)|4500
+Hendrick's (Bottle)|2000
+Hendrick's (Glass)|220
+Hendrick's Flora Adora (Bottle)|2175
+Hendrick's Grand Cabaret (Bottle)|2175
+@Aperitif & Digestif
+Baileys Irish (Bottle)|1400
+Baileys Irish (Glass)|140
+Jägermeister Ice Cold (Bottle)|1400
+Jägermeister Ice Cold (Glass)|140
+Cointreau (Bottle)|1500
+Cointreau (Glass)|125
+Sambuca (Glass)|125
+Midori (Glass)|125
+Malibu (Glass)|125
+Kahlua (Glass)|125
+#Shisha & Cigar
+@Shisha
+Cheese Waffle (Waffle, Cheese, Chocolate, Ice)|275
+Hookah Sugar Rush (Berries, Bubble Gum, Lychee, Ice)|275
+Tropical Mango (Mango, Passion Fruit, Pineapple, Mint)|275
+Melon All The Way (Midori, Melon)|275
+Milkshake (Baileys, Strawberry, Chocolate, Milk)|275
+Long Island (Cointreau, Cola, Kiwi, Lemon)|325
+Pina Rastafara (Pineapple, Coconut, Mint)|325
+Ciao Bello (Vanilla, Cappuccino)|275
+Korean Freaks (Yakult, Soju, Strawberry)|325
+Berries Lover (Strawberry, Lychee, Watermelon, Mint)|325
+Purple Bliss (Grape, Blackcurrant, Lemon)|275
+The Apple of My Eye (Double Apple, Mint)|275
+Hookah Lychee Tea|275
+Chocolate & Nut (Chocolate, Almond, Milk)|275
+Additional Ice Booster|50
+@Cigar
+Cao Pilon Robusto|350
+Gurkha Bourbon Corona|450
+Gurkha Royal Challenge|700
+Gurkha 15Y Limitada Solara|550
+Silencio Los Rios Robusto|785
+Silencio Red Dot Robusto|700
+Balmoral Anejo XO Gran|600
+Macanudo Inspirado White Robusto|325
+Macanudo Inspirado Orange Robusto|325
+@Breakage
+Breakages Bowl|100
+Breakages Bong|2000
+Breakages Hose|100
+Breakage Ice Booster|250
+#Others
+@Veev & Terea
+Veev Now Ultra (Red Melon / Strawberry / Blue Raspberry / Mango / Sour Apple / Grape)|120
+Terea Classic (Bronze / Sienna / Apricity)|50
+Terea Menthol (Blue / Green / Bright Wave / Purple Wave / Black Green / Yugen)|50
+Terea Clove (Golden / Auburn / Emerald / Berrine / Mulint)|50
+Terea Indonesian Clove (Scarlet / Minago)|50
+Terea Menthol Capsules (Oasis Pearl / Sun Pearl / Riviera Pearl / Black Ruby)|55
+@Candies
+Fisherman's Friend Original|50
+Impact Peach|50
+Impact Strawberry|50
+Impact Honeydew|50
+Intact Fresh Mint|50
+@Others
+Hangover Cure (Bounceback)|90
+Blanket|100
+Rent|100
+Damage / Loss|300
+@Cigarettes
+Sampoerna Mild|70
+Sampoerna Menthol|70
+Esse Double Change|70
+Marlboro Red|80
+Marlboro White|80
+Marlboro Ice Burst|80
+Esse Applemint|70
+Avolution Mild|70`;
+const cats=[],items=[];let C,S;
+DATA.split('\n').forEach(l=>{
+ if(l[0]=='#'){C={n:l.slice(1),subs:[]};cats.push(C)}
+ else if(l[0]=='@'){S={n:l.slice(1),it:[]};C.subs.push(S)}
+ else{const[n,p,f='']=l.split('|');const o={id:items.length,n,p:Math.round(parseFloat(p)*1000),s:f.includes('s'),x:f.includes('x')};items.push(o);S.it.push(o)}
+});
+const cart={},$=i=>document.getElementById(i),rp=v=>'Rp '+v.toLocaleString('id-ID');
+let cur=0;
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+function row(o){const q=cart[o.id]||0;
+ return `<div class="it${q?' sel':''}${o.x?' x':''}" id="r${o.id}"><div class="nm"><b>${esc(o.n)}</b>${o.s?' 🌶':''}${o.x?' <span class="pr">(sold out)</span>':''}<div class="pr">${rp(o.p)}</div></div><div class="q"><button data-i="${o.id}" data-d="-1"${q?'':' disabled'}>−</button><span>${q}</span><button data-i="${o.id}" data-d="1"${o.x?' disabled':''}>+</button></div></div>`}
+function render(){
+ const k=$('s').value.trim().toLowerCase();let h='';
+ document.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('on',!k&&i==cur));
+ const src=k?cats.map(c=>({n:c.n,subs:c.subs.map(s=>({n:s.n,it:s.it.filter(o=>o.n.toLowerCase().includes(k))})).filter(s=>s.it.length)})):[cats[cur]];
+ src.forEach(c=>c.subs.forEach(s=>{h+=`<h2>${k?c.n+' · ':''}${esc(s.n)}</h2>`+s.it.map(row).join('')}));
+ $('list').innerHTML=h||'<div class="empty">Menu tidak ditemukan</div>';
+}
+function upd(){
+ let sub=0,n=0,d='',txt='';
+ items.forEach(o=>{const q=cart[o.id];if(q){const t=q*o.p;sub+=t;n+=q;d+=`<div class="row"><span>${q}× ${esc(o.n)}</span><span>${rp(t)}</span></div>`;txt+=`${q}x ${o.n} = ${rp(t)}\n`}});
+ const tax=Math.round(sub*.21);
+ $('sub').textContent=rp(sub);$('tax').textContent=rp(tax);$('tot').textContent=rp(sub+tax);
+ $('det').innerHTML=d||'<div class="sm">Belum ada pesanan</div>';
+ $('tg').textContent=($('det').classList.contains('open')?'Tutup':'Lihat')+' pesanan ('+n+')';
+ upd.txt=txt+`\nSubtotal: ${rp(sub)}\nPPN 21%: ${rp(tax)}\nTotal: ${rp(sub+tax)}`;
+}
+$('tabs').innerHTML=cats.map((c,i)=>`<button data-c="${i}">${c.n}</button>`).join('');
+$('tabs').onclick=e=>{const c=e.target.dataset.c;if(c!=null){cur=+c;$('s').value='';render();scrollTo(0,0)}};
+$('s').oninput=render;
+$('list').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;
+ const id=+b.dataset.i,q=Math.max(0,(cart[id]||0)+ +b.dataset.d);
+ if(q)cart[id]=q;else delete cart[id];
+ const r=$('r'+id);r.outerHTML=row(items[id]);upd()};
+$('tg').onclick=()=>{$('det').classList.toggle('open');upd()};
+$('rs').onclick=()=>{for(const k in cart)delete cart[k];render();upd()};
+$('cp').onclick=async()=>{const b=$('cp');try{await navigator.clipboard.writeText(upd.txt);b.textContent='Tersalin ✓'}catch(e){b.textContent='Gagal menyalin'}setTimeout(()=>b.textContent='Salin ringkasan',1500)};
+render();upd();
+</script>
+</body>
+</html>
